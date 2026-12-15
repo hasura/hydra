@@ -27,11 +27,11 @@ RUN go install github.com/go-bindata/go-bindata/go-bindata github.com/gobuffalo/
 RUN make sqlbin && packr2
 RUN CGO_ENABLED=0 GO111MODULE=on GOOS=linux GOARCH=amd64 go build -trimpath
 
-FROM alpine:3.23.7@sha256:ff7f0c727dd796aa36787bfcd9a64bf35a6ce72a73451b3359fde849b6703d63
+FROM us-docker.pkg.dev/hasura-container-images/external-images/docker.io/library/alpine:3.23-stable
 
 RUN addgroup -S ory; \
     adduser -S ory -G ory -D -H -s /bin/nologin
-RUN apk add -U --no-cache --upgrade ca-certificates ca-certificates-bundle \
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates ca-certificates-bundle \
     # Require the Alpine CA update that drops the distrusted eMudhra emSign roots.
     && for p in ca-certificates ca-certificates-bundle; do \
          [ "$(apk version -t "$(apk info -e -v $p | sed "s/^$p-//")" 20261020-r0)" != "<" ] \
