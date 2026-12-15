@@ -30,9 +30,9 @@ RUN go build -trimpath \
     -ldflags="-X github.com/ory/hydra/v2/driver/config.Version=v2.3.0 -X github.com/ory/hydra/v2/driver/config.Date=$(date -u '+%Y-%m-%dT%H:%M:%SZ') -X github.com/ory/hydra/v2/driver/config.Commit=$(git rev-parse HEAD) -extldflags=-static" \
     -tags sqlite,sqlite_omit_load_extension -o /usr/bin/hydra
 
-FROM alpine:3.23.7@sha256:ff7f0c727dd796aa36787bfcd9a64bf35a6ce72a73451b3359fde849b6703d63
+FROM us-docker.pkg.dev/hasura-container-images/external-images/docker.io/library/alpine:3.23-stable
 
-RUN apk add --no-cache --upgrade ca-certificates ca-certificates-bundle \
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates ca-certificates-bundle \
     # Require the Alpine CA update that drops the distrusted eMudhra emSign roots.
     && for p in ca-certificates ca-certificates-bundle; do \
          [ "$(apk version -t "$(apk info -e -v $p | sed "s/^$p-//")" 20261020-r0)" != "<" ] \
